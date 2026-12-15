@@ -239,10 +239,12 @@ async function gh(method, body) {
   const url = `https://api.github.com/repos/${GH.repo}/contents/${GH.path}` + (method === "GET" ? `?ref=${GH.branch}&t=${Date.now()}` : "");
   const r = await fetch(url, {
     method, cache: "no-store",
-    headers: { authorization: "Bearer " + ghToken(), accept: "application/vnd.github+json", ...(body ? { "content-type": "application/json" } : {}) },
+    // Репозиторий публичный: читать можно и без токена, токен нужен только для сохранения.
+    headers: { ...(ghToken() ? { authorization: "Bearer " + ghToken() } : {}), accept: "application/vnd.github+json", ...(body ? { "content-type": "application/json" } : {}) },
     body: body && JSON.stringify(body),
   });
   const j = await r.json().catch(() => ({}));
+  if (method === "GET" && ghToken() && (r.status === 401 || r.status === 403)) { forgetToken(); return gh(method, body); }
   if (r.status === 401 || r.status === 403 || (r.status === 404 && method !== "GET")) {
     forgetToken();
     throw new Error("GitHub не принял токен — обновите страницу и вставьте токен с доступом к репозиторию mix (Contents: Read and write)");
@@ -254,7 +256,7 @@ async function gh(method, body) {
 function askToken() {
   return new Promise((done) => {
     dialog("Вход в админку",
-      "Вставьте токен GitHub: fine-grained, только репозиторий mix, права Contents — Read and write. Он сохранится только в этом браузере.",
+      "Чтобы сохранять, вставьте токен GitHub: fine-grained, только репозиторий mix, права Contents — Read and write. Он сохранится только в этом браузере.",
       [["Войти", "primary", () => {
         const v = $("tokenIn").value.trim(); if (!v) return;
         try { localStorage.setItem(TOKEN_KEY, v); } catch {}
@@ -291,7 +293,6 @@ function watchLive(data) {
 async function load() {
   let c;
   if (ONLINE) {
-    if (!ghToken()) await askToken();
     const f = await gh("GET");
     ghSha = f.sha;
     const d = JSON.parse(b64decode(f.content));
@@ -325,6 +326,7 @@ async function save() {
   try {
     if (ONLINE) {
       // Онлайн: один коммит data.json на GitHub — это и есть публикация.
+      if (!ghToken()) await askToken();
       const data = { texts: draft, coins: coinsDraft, hints };
       const j = await gh("PUT", { message: "Тексты и валюты сайта (онлайн-админка)", content: b64encode(JSON.stringify(data, null, 2) + "\n"), sha: ghSha, branch: GH.branch });
       ghSha = j.content.sha;
