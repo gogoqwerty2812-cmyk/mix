@@ -269,6 +269,33 @@ function askToken() {
     $("dlg").oncancel = (e) => e.preventDefault();
   });
 }
+// Пароль на вход в онлайн-админку. В коде только его хэш (PBKDF2-SHA256), сам пароль не хранится.
+// Это замок на экран: сохранять всё равно можно только с токеном GitHub.
+const PASS = { salt: "1870a06fe57c547b807b758ac459a361", hash: "82aa1aed866352f33c9ae1c21e5d3688af1780fe192c51d2522ea137069dda58", iter: 200000 };
+const PASS_KEY = "swapdesk-admin-pass";
+async function passHash(pw) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const salt = Uint8Array.from(PASS.salt.match(/../g), (x) => parseInt(x, 16));
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: PASS.iter }, key, 256);
+  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function askPassword() {
+  try { if (localStorage.getItem(PASS_KEY) === PASS.hash) return Promise.resolve(); } catch {}
+  return new Promise((done) => {
+    const check = async () => {
+      if ((await passHash($("tokenIn").value)) !== PASS.hash) { $("dlgText").textContent = "Неверный пароль — попробуйте ещё раз."; $("tokenIn").value = ""; return; }
+      try { localStorage.setItem(PASS_KEY, PASS.hash); } catch {}
+      $("dlg").oncancel = null; $("dlg").close(); done();
+    };
+    dialog("Вход в админку", "Введите пароль.", [["Войти", "primary", check]]);
+    const i = document.createElement("input");
+    i.id = "tokenIn"; i.type = "password"; i.className = "search"; i.placeholder = "Пароль"; i.autocomplete = "current-password";
+    i.onkeydown = (e) => { if (e.key === "Enter") check(); };
+    $("dlgText").after(i); i.focus();
+    $("dlg").oncancel = (e) => e.preventDefault();
+  });
+}
+
 /** Ждём, пока GitHub Pages выложит сохранённый data.json, и сообщаем, что правки уже на сайте. */
 function watchLive(data) {
   clearTimeout(liveTimer);
@@ -293,6 +320,7 @@ function watchLive(data) {
 async function load() {
   let c;
   if (ONLINE) {
+    await askPassword();
     const f = await gh("GET");
     ghSha = f.sha;
     const d = JSON.parse(b64decode(f.content));
