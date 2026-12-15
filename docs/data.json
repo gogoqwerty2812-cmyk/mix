@@ -1,0 +1,562 @@
+{
+  "texts": {
+    "page": {
+      "_name": "Вкладка браузера и поиск",
+      "_hint": "Название во вкладке браузера и описание сайта для Google/Яндекса. Меняется после сборки сайта.",
+      "_labels": {
+        "title": "Заголовок вкладки",
+        "description": "Описание для поисковиков"
+      },
+      "title": "MixForge — Crypto Mixer | Private Mixing for 14+ Coins",
+      "description": "MixForge is a private crypto mixer supporting BTC, USDT, ETH, TON, SOL and 10+ other coins. Fixed rates, live operator support, and maximum anonymity."
+    },
+    "nav": {
+      "_name": "Меню сайта",
+      "_hint": "Верхнее меню на главной, мобильное меню и шапка на страницах заявок.",
+      "_preview": "",
+      "_labels": {
+        "brand": "Название сайта (рядом с логотипом)",
+        "home": "Пункт «Главная»",
+        "coins": "Пункт «Валюты» (выпадающий список)",
+        "how": "Пункт «Как это работает»",
+        "faq": "Пункт «Вопросы»",
+        "orders": "Кнопка «Мои заявки»",
+        "start": "Кнопка «Начать обмен»",
+        "exchange": "Пункт «Обмен» (шапка на страницах заявок)",
+        "openMenu": "Подсказка кнопки меню (для экранных читалок)",
+        "closeMenu": "Подсказка кнопки закрытия меню"
+      },
+      "brand": "MixForge",
+      "home": "Home",
+      "coins": "Coins",
+      "how": "How it works",
+      "faq": "FAQ",
+      "orders": "My Orders",
+      "start": "Start Mixing",
+      "exchange": "Mixing",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "hero": {
+      "_name": "Главный экран",
+      "_hint": "Первый экран с видео: плашка, большой заголовок, подзаголовок и две кнопки.",
+      "_preview": "",
+      "_vars": {
+        "count": "сколько всего валют",
+        "rest": "сколько валют, кроме пяти названных"
+      },
+      "_labels": {
+        "badgeTag": "Фиолетовая метка в плашке",
+        "badge": "Текст плашки (компьютер)",
+        "badgeMobile": "Текст плашки (телефон, покороче)",
+        "title": "Большой заголовок",
+        "subtitle": "Подзаголовок",
+        "ctaPrimary": "Фиолетовая кнопка",
+        "ctaSecondary": "Тёмная кнопка"
+      },
+      "badgeTag": "New",
+      "badge": "Now {count} coins: USDT, TON, SOL and more",
+      "badgeMobile": "{count} coins: USDT, TON, SOL",
+      "title": "Mix your crypto in minutes\n*with* complete privacy",
+      "subtitle": "BTC, USDT, ETH, TON, SOL and {rest} more coins. Fixed rates, transparent fees, and a live operator who reviews every order.",
+      "ctaPrimary": "Start Mixing",
+      "ctaSecondary": "How it works"
+    },
+    "how": {
+      "_name": "Как это работает",
+      "_hint": "Блок с шагами слева от формы обмена и список валют под ним.",
+      "_preview": "#how",
+      "_vars": {
+        "minutes": "сколько минут держится курс"
+      },
+      "_labels": {
+        "eyebrow": "Маленькая надпись над заголовком",
+        "title": "Заголовок",
+        "steps": "Шаги",
+        "steps.title": "Шаг",
+        "steps.text": "Пояснение",
+        "payoutOnly": "Пометка у валют, которые можно только получить"
+      },
+      "eyebrow": "How it works",
+      "title": "Four simple steps *to* private coins",
+      "steps": [
+        {
+          "title": "Select coins",
+          "text": "Choose what you send and what you receive, enter the amount, your payout address and contact details."
+        },
+        {
+          "title": "Confirm the rate",
+          "text": "The rate and fee are shown upfront and locked for {minutes} minutes."
+        },
+        {
+          "title": "Send your coins",
+          "text": "Transfer the exact amount to the address from your order, then paste the TXID and click “I have paid”."
+        },
+        {
+          "title": "Receive mixed coins",
+          "text": "The deposit is verified, the coins are mixed and sent to your address."
+        }
+      ],
+      "payoutOnly": "Receive only"
+    },
+    "form": {
+      "_name": "Форма обмена",
+      "_hint": "Карточка справа от «Как это работает», где клиент считает обмен.",
+      "_preview": "#exchange",
+      "_vars": {
+        "coin": "монета (например, USDT · TRC20)",
+        "chain": "сеть монеты",
+        "min": "минимальная сумма",
+        "max": "максимальная сумма",
+        "fee": "комиссия сервиса, %",
+        "refFee": "комиссия по коду автора, %"
+      },
+      "_labels": {
+        "from": "Подпись «Отдаёте»",
+        "to": "Подпись «Получаете»",
+        "amount": "Подпись поля суммы",
+        "amountHint": "Подсказка под суммой",
+        "address": "Подпись поля адреса",
+        "addressHint": "Подсказка под адресом",
+        "contact": "Подпись выбора контакта",
+        "contactHint": "Подсказка под контактом",
+        "submit": "Кнопка расчёта",
+        "submitBusy": "Кнопка расчёта, пока идёт подсчёт",
+        "refLabel": "Подпись поля «Код автора»",
+        "refPlaceholder": "Подсказка внутри поля кода",
+        "refHint": "Пояснение под полем кода",
+        "refFee": "Пояснение, когда код даёт свою комиссию"
+      },
+      "from": "You send",
+      "to": "You receive",
+      "amount": "Amount, {coin}",
+      "amountHint": "From {min} to {max} {coin} · network {chain} · fee {fee}%",
+      "address": "Your {coin} payout address",
+      "addressHint": "{chain} network only",
+      "contact": "How can we contact you",
+      "contactHint": "Required: the operator will message you when the payout is sent",
+      "submit": "Calculate mixing",
+      "submitBusy": "Calculating...",
+      "refLabel": "Referral code (optional)",
+      "refPlaceholder": "e.g. CRYPTO10",
+      "refHint": "Came from a blogger or channel? Enter their code",
+      "refFee": "With this code the service fee is {refFee}%"
+    },
+    "confirm": {
+      "_name": "Проверка заявки",
+      "_hint": "Появляется в форме обмена после кнопки «Рассчитать обмен».",
+      "_preview": "#exchange",
+      "_vars": {
+        "fee": "комиссия сервиса, %",
+        "minutes": "сколько минут держится курс",
+        "chain": "сеть, в которой платит клиент"
+      },
+      "_labels": {
+        "title": "Заголовок",
+        "send": "Строка «Вы отправляете»",
+        "rate": "Строка «Курс»",
+        "fee": "Строка комиссии сервиса",
+        "networkFee": "Строка сетевой комиссии",
+        "receive": "Строка «Вы получите»",
+        "payoutChain": "Строка «Сеть выплаты»",
+        "payoutAddress": "Строка «Адрес получения»",
+        "contact": "Строка «Контакт»",
+        "notes": "Условия мелким текстом (каждая строка — пункт)",
+        "agree": "Галочка согласия",
+        "back": "Кнопка «Назад»",
+        "create": "Кнопка создания заявки",
+        "createBusy": "Кнопка, пока заявка отправляется",
+        "ref": "Строка «Код автора»"
+      },
+      "title": "Review your order",
+      "send": "You send",
+      "rate": "Rate",
+      "fee": "Service fee ({fee}%)",
+      "networkFee": "Network fee",
+      "receive": "You receive (estimated)",
+      "payoutChain": "Payout network",
+      "payoutAddress": "Payout address",
+      "contact": "Contact",
+      "notes": [
+        "• The rate is locked for {minutes} minutes from the moment the order is created..",
+        "• Send the exact amount in a single transaction on the {chain} network.",
+        "The deposit is automatically verified, the coins are mixed and you are notified via the provided contact details.",
+        "I have checked the details and agree to the [mixing terms](#faq)"
+      ],
+      "agree": "I have checked the details and agree to the [mixing terms](#faq)",
+      "back": "Back",
+      "create": "Create order",
+      "createBusy": "Submitting...",
+      "ref": "Referral code"
+    },
+    "faq": {
+      "_name": "Вопросы (FAQ)",
+      "_hint": "Раскрывающиеся вопросы внизу главной. Можно добавлять и удалять вопросы.",
+      "_preview": "#faq",
+      "_vars": {
+        "minutes": "сколько минут держится курс",
+        "fee": "комиссия сервиса, %"
+      },
+      "_labels": {
+        "eyebrow": "Маленькая надпись над заголовком",
+        "title": "Заголовок",
+        "items": "Вопросы",
+        "items.q": "Вопрос",
+        "items.a": "Ответ"
+      },
+      "eyebrow": "FAQ",
+      "title": "The essentials",
+      "items": [
+        {
+          "q": "How long does the payout take?",
+          "a": "Usually from 15 minutes to a couple of hours. The deposit is checked on the blockchain, the coins are mixed and the payout is sent. You’ll be notified via your contact as soon as it’s done."
+        },
+        {
+          "q": "Why do you need my contact?",
+          "a": "There is no personal account. You are notified about the payout and any issues are resolved only through the contact you provide. Telegram, WhatsApp, email or phone are all fine."
+        },
+        {
+          "q": "What if the rate expires?",
+          "a": "The rate is locked for {minutes} minutes. If the payment arrives later, the payout is recalculated at the current rate and confirmed with you."
+        },
+        {
+          "q": "What if I send to the wrong network or amount?",
+          "a": "Coins sent on the wrong network may be lost permanently. In case of underpayment or overpayment you will be contacted with an option to top up, refund or recalculate."
+        },
+        {
+          "q": "Mixing terms",
+          "a": "Service fee is {fee}%, plus the network fee for the payout. The service may request additional information or decline the order. In that case funds are returned to the sender minus the network fee."
+        }
+      ]
+    },
+    "footer": {
+      "_name": "Подвал",
+      "_hint": "Строка в самом низу каждой страницы.",
+      "_preview": "#faq",
+      "_labels": {
+        "text": "Текст подвала"
+      },
+      "text": "Every order is processed automatically. · [Terms & FAQ](#faq)"
+    },
+    "order": {
+      "_name": "Страница заявки — оплата",
+      "_hint": "Открывается после «Создать заявку»: адрес, QR-код, таймер и поле для TXID.",
+      "_preview": "#/order/SD-DEMO0-AWAIT",
+      "_vars": {
+        "id": "номер заявки",
+        "amount": "сумма к оплате",
+        "coin": "монета оплаты",
+        "chain": "сеть оплаты"
+      },
+      "_labels": {
+        "eyebrow": "Надпись над номером заявки",
+        "statusAwaiting": "Статус «Ожидает оплаты»",
+        "statusPaid": "Статус после оплаты",
+        "payTitle": "Заголовок блока оплаты",
+        "qrAlt": "Описание QR-кода (для экранных читалок)",
+        "sendExactly": "Подпись «Отправьте точно»",
+        "toAddress": "Подпись «На адрес»",
+        "copy": "Кнопка «Копировать»",
+        "copyAddress": "Кнопка «Копировать адрес»",
+        "copied": "Кнопка после копирования",
+        "network": "Подпись «Сеть»",
+        "rateValid": "Подпись таймера",
+        "expired": "Таймер, когда время вышло",
+        "steps": "Инструкция (каждая строка — пункт)",
+        "expiredNote": "Пункт, когда курс истёк",
+        "txidLabel": "Подпись поля TXID",
+        "txidPlaceholder": "Подсказка внутри поля TXID",
+        "txidHint": "Пояснение под полем TXID",
+        "paid": "Кнопка «Я оплатил»",
+        "paidBusy": "Кнопка, пока отправляется",
+        "notFoundTitle": "Заявка не найдена — заголовок",
+        "notFoundText": "Заявка не найдена — пояснение",
+        "newOrder": "Кнопка «Новая заявка»"
+      },
+      "eyebrow": "Order",
+      "statusAwaiting": "Awaiting payment",
+      "statusPaid": "Payment under review",
+      "payTitle": "Payment",
+      "qrAlt": "Address QR code",
+      "sendExactly": "Send exactly",
+      "toAddress": "To address",
+      "copy": "Copy",
+      "copyAddress": "Copy address",
+      "copied": "Copied",
+      "network": "Network",
+      "rateValid": "Rate is valid",
+      "expired": "expired",
+      "steps": [
+        "1. Send exactly **{amount} {coin}** in a single transaction (network fee is paid on top).",
+        "2. Only the **{chain}** network. Coins sent via another network will be lost.",
+        "3. After sending, paste the TXID and click “I have paid”."
+      ],
+      "expiredNote": "Rate expired: if you have already sent the coins — still click “I have paid”, the amount will be recalculated and you will be contacted.",
+      "txidLabel": "TXID (transaction hash)",
+      "txidPlaceholder": "transaction hash on the {chain} network",
+      "txidHint": "Shown in your wallet or exchange under transaction details.",
+      "paid": "I have paid",
+      "paidBusy": "Submitting...",
+      "notFoundTitle": "Order {id} not found in this browser",
+      "notFoundText": "It may have been created on another device. You will be contacted via the details you provided.",
+      "newOrder": "New order"
+    },
+    "orderPaid": {
+      "_name": "Страница заявки — после оплаты",
+      "_hint": "Что видит клиент после кнопки «Я оплатил».",
+      "_preview": "#/order/SD-DEMO0-PAID0",
+      "_vars": {
+        "payout": "сумма выплаты",
+        "coin": "монета выплаты",
+        "contact": "контакт клиента"
+      },
+      "_labels": {
+        "title": "Заголовок",
+        "text": "Текст"
+      },
+      "title": "Thank you! The deposit is being checked",
+      "text": "As soon as the payment is confirmed, **{payout} {coin}** will be sent to your address and you will be notified at: **{contact}**."
+    },
+    "details": {
+      "_name": "Страница заявки — детали обмена",
+      "_hint": "Нижняя карточка на странице заявки.",
+      "_preview": "#/order/SD-DEMO0-AWAIT",
+      "_labels": {
+        "title": "Заголовок",
+        "give": "Строка «Отдаёте»",
+        "payout": "Строка «К выплате»",
+        "payoutChain": "Строка «Сеть выплаты»",
+        "payoutAddress": "Строка «Адрес выплаты»",
+        "contact": "Строка «Контакт»",
+        "created": "Строка «Создана»"
+      },
+      "title": "Order details",
+      "give": "You send",
+      "payout": "You receive (estimated)",
+      "payoutChain": "Payout network",
+      "payoutAddress": "Payout address",
+      "contact": "Contact",
+      "created": "Created"
+    },
+    "orders": {
+      "_name": "Мои заявки",
+      "_hint": "Список заявок клиента (кнопка «Мои заявки»).",
+      "_preview": "#/orders",
+      "_labels": {
+        "title": "Заголовок",
+        "subtitle": "Подзаголовок",
+        "empty": "Когда заявок нет",
+        "paid": "Статус «оплачена»",
+        "awaiting": "Статус «ожидает оплаты»"
+      },
+      "title": "My Orders",
+      "subtitle": "Orders are stored only in this browser.",
+      "empty": "No orders yet. [Create one](#exchange)",
+      "paid": "paid",
+      "awaiting": "awaiting payment"
+    },
+    "errors": {
+      "_name": "Сообщения об ошибках",
+      "_hint": "Красный текст, который клиент видит, если что-то введено не так или не отправилось.",
+      "_preview": "#exchange",
+      "_vars": {
+        "coin": "монета",
+        "chain": "сеть",
+        "min": "минимальная сумма",
+        "max": "максимальная сумма",
+        "contactType": "способ связи (Telegram, Email…)",
+        "example": "пример контакта"
+      },
+      "_labels": {
+        "enterAmount": "Не введена сумма",
+        "amountRange": "Сумма вне лимитов",
+        "badAddress": "Неверный адрес выплаты",
+        "badContact": "Неверный контакт",
+        "badTxid": "Неверный TXID",
+        "tooOften": "Слишком частые заявки",
+        "rateUnavailable": "Курс не загрузился",
+        "tooSmall": "Сумма меньше комиссий",
+        "notConfigured": "Приём заявок не настроен",
+        "sendFailed": "Заявка не отправилась",
+        "badRef": "Неизвестный код автора"
+      },
+      "enterAmount": "Enter amount",
+      "amountRange": "Amount must be between {min} and {max} {coin}",
+      "badAddress": "This doesn’t look like a {coin} address on the {chain} network",
+      "badContact": "Check the {contactType} contact: for example, {example}",
+      "badTxid": "This doesn’t look like a transaction hash on the {chain} network",
+      "tooOften": "Please wait a minute before creating another order",
+      "rateUnavailable": "Rate is temporarily unavailable, try again in a minute",
+      "tooSmall": "Amount is too small: after fees there would be nothing left to receive",
+      "notConfigured": "Order acceptance is not configured",
+      "sendFailed": "Failed to submit the order. Please try again in a minute.",
+      "badRef": "This referral code doesn’t exist — check it or leave the field empty"
+    },
+    "refCodes": {
+      "_name": "Коды авторов",
+      "_hint": "Коды для блогеров и каналов. Клиент вводит код при обмене (или приходит по ссылке сайт/?ref=КОД) — и в бот приходит, чей это клиент. Большие и маленькие буквы не важны. Коды и пометки видны в коде сайта — не пишите сюда ничего секретного.",
+      "_preview": "#exchange",
+      "_labels": {
+        "items": "Коды",
+        "items.code": "Код (его вводит клиент)",
+        "items.note": "Чей это код — придёт вам в бот",
+        "items.fee": "Комиссия сервиса с этим кодом, % (пусто — обычная)"
+      },
+      "items": [
+        {
+          "code": "CRYPTO10",
+          "note": "дилдо",
+          "fee": "1"
+        }
+      ]
+    }
+  },
+  "coins": {
+    "feePercent": 2.3,
+    "quoteMinutes": 30,
+    "coins": {
+      "BTC": {
+        "enabled": true,
+        "label": "BTC",
+        "chain": "Bitcoin",
+        "deposit": "bc1qv4048360wxvcvj0mdv4twxgpm8zgkqxcplha0v",
+        "min": 0.0005,
+        "max": 0.6,
+        "payoutFee": 0.00002
+      },
+      "XMR": {
+        "enabled": true,
+        "label": "XMR",
+        "chain": "Monero",
+        "deposit": "",
+        "min": 0.1,
+        "max": 82,
+        "payoutFee": 0.0001
+      },
+      "ETH": {
+        "enabled": true,
+        "label": "ETH",
+        "chain": "Ethereum",
+        "deposit": "0xEcE0c95e9437C83279cc0E450F5823392c0C4D9a",
+        "min": 0.01,
+        "max": 22,
+        "payoutFee": 0.0005
+      },
+      "USDT_TRC20": {
+        "enabled": true,
+        "label": "USDT · TRC20",
+        "chain": "TRON (TRC20)",
+        "deposit": "TVMYmUJJuzsAHQYAAYsTaw2us531ixRp6k",
+        "min": 20,
+        "max": 50000,
+        "payoutFee": 2
+      },
+      "USDT_ERC20": {
+        "enabled": true,
+        "label": "USDT · ERC20",
+        "chain": "Ethereum (ERC20)",
+        "deposit": "0xEcE0c95e9437C83279cc0E450F5823392c0C4D9a",
+        "min": 50,
+        "max": 50000,
+        "payoutFee": 3
+      },
+      "USDT_BEP20": {
+        "enabled": true,
+        "label": "USDT · BEP20",
+        "chain": "BNB Smart Chain (BEP20)",
+        "deposit": "0xEcE0c95e9437C83279cc0E450F5823392c0C4D9a",
+        "min": 20,
+        "max": 50000,
+        "payoutFee": 0.5
+      },
+      "USDT_TON": {
+        "enabled": true,
+        "label": "USDT · TON",
+        "chain": "TON",
+        "deposit": "UQDXUsVHLF3xKd61kR0m7Pt3ESnp0LeA6Nj3AH39B4NHz1JT",
+        "min": 20,
+        "max": 50000,
+        "payoutFee": 0.5
+      },
+      "USDC_ERC20": {
+        "enabled": true,
+        "label": "USDC · ERC20",
+        "chain": "Ethereum (ERC20)",
+        "deposit": "0xEcE0c95e9437C83279cc0E450F5823392c0C4D9a",
+        "min": 50,
+        "max": 50000,
+        "payoutFee": 3
+      },
+      "TON": {
+        "enabled": true,
+        "label": "TON",
+        "chain": "TON",
+        "deposit": "UQDXUsVHLF3xKd61kR0m7Pt3ESnp0LeA6Nj3AH39B4NHz1JT",
+        "min": 5,
+        "max": 40000,
+        "payoutFee": 0.05
+      },
+      "SOL": {
+        "enabled": true,
+        "label": "SOL",
+        "chain": "Solana",
+        "deposit": "AUqXJj6mjA749qV8op8TH2oUcHkEy6mqojVf8npBDd1r",
+        "min": 0.1,
+        "max": 500,
+        "payoutFee": 0.001
+      },
+      "TRX": {
+        "enabled": true,
+        "label": "TRX",
+        "chain": "TRON",
+        "deposit": "TVMYmUJJuzsAHQYAAYsTaw2us531ixRp6k",
+        "min": 100,
+        "max": 151000,
+        "payoutFee": 1
+      },
+      "BNB": {
+        "enabled": true,
+        "label": "BNB · BEP20",
+        "chain": "BNB Smart Chain (BEP20)",
+        "deposit": "0xEcE0c95e9437C83279cc0E450F5823392c0C4D9a",
+        "min": 0.03,
+        "max": 66,
+        "payoutFee": 0.0005
+      },
+      "LTC": {
+        "enabled": true,
+        "label": "LTC",
+        "chain": "Litecoin",
+        "deposit": "ltc1qyqpwjx3ulrersx2d375ts7jg9ynefqck4puy98",
+        "min": 0.2,
+        "max": 843,
+        "payoutFee": 0.0001
+      },
+      "DOGE": {
+        "enabled": true,
+        "label": "DOGE",
+        "chain": "Dogecoin",
+        "deposit": "D7Qu3FNJ3SkP7BFooNsJzUjgohxNJ1crBF",
+        "min": 100,
+        "max": 631504,
+        "payoutFee": 2
+      }
+    }
+  },
+  "hints": {
+    "BTC": "bc1q…",
+    "XMR": "4… / 8…",
+    "ETH": "0x…",
+    "USDT_TRC20": "T…",
+    "USDT_ERC20": "0x…",
+    "USDT_BEP20": "0x…",
+    "USDT_TON": "UQ… / EQ…",
+    "USDC_ERC20": "0x…",
+    "TON": "UQ… / EQ…",
+    "SOL": "адрес Solana",
+    "TRX": "T…",
+    "BNB": "0x…",
+    "LTC": "ltc1… / L… / M…",
+    "DOGE": "D…"
+  }
+}

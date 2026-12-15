@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SwapDesk · Тексты сайта</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237b39fc'/%3E%3Cpath d='M9 12.5h12.5l-3.25-3.25M23 19.5H10.5l3.25 3.25' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0a10; --panel: #121019; --panel2: #17151f; --line: #2c2840; --line2: #221f30;
+    --text: #ececf1; --muted: #9a97a8; --dim: #6b6880;
+    --accent: #7b39fc; --accent2: #8f55ff; --accentSoft: rgba(123,57,252,.16); --lilac: #b591ff;
+    --warn: #f4b860; --warnSoft: rgba(244,184,96,.1); --ok: #5fd39a; --bad: #ff6b7a;
+    --sans: Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    --head: Manrope, Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.5 var(--sans); display: flex; flex-direction: column; overflow: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .5; }
+  :focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line2); background: var(--panel); flex-shrink: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 600 15px var(--head); white-space: nowrap; }
+  .brand small { color: var(--dim); font-weight: 500; }
+  .status { margin-left: 8px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
+  .status.dirty i { background: var(--warn); }
+  .status.err { color: var(--bad); } .status.err i { background: var(--bad); }
+  .spacer { flex: 1; }
+  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 9px; padding: 7px 13px; font: 600 13px var(--head); white-space: nowrap; transition: background .15s, border-color .15s; }
+  .btn:hover:not(:disabled) { border-color: #4a4466; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: var(--accent2); }
+  .btn.sm { padding: 4px 9px; font-size: 12px; border-radius: 7px; }
+  .kbd { font: 500 11px var(--sans); opacity: .7; margin-left: 4px; }
+
+  main { flex: 1; display: grid; grid-template-columns: 236px minmax(380px, 1fr) minmax(360px, 46%); min-height: 0; }
+  main.nopreview { grid-template-columns: 236px 1fr 0; }
+  main.nopreview .preview { display: none; }
+
+  nav { border-right: 1px solid var(--line2); overflow-y: auto; padding: 12px 10px; background: var(--panel); }
+  .search { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 11px; color: var(--text); font: 13px var(--sans); outline: none; margin-bottom: 10px; }
+  .search:focus { border-color: var(--accent); }
+  .sec { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 8px 10px; color: var(--muted); font: 500 13.5px var(--head); }
+  .sec:hover { background: var(--panel2); color: var(--text); }
+  .sec.on { background: var(--accentSoft); color: #fff; }
+  .sec .dot { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); visibility: hidden; flex-shrink: 0; }
+  .sec.changed .dot { visibility: visible; }
+  .navnote { margin: 16px 6px 0; padding-top: 14px; border-top: 1px solid var(--line2); color: var(--dim); font-size: 12px; }
+  .navnote code { color: var(--muted); }
+
+  .editor { overflow-y: auto; padding: 22px 28px 80px; }
+  .editor h1 { font: 700 22px var(--head); margin: 0; }
+  .hint { color: var(--muted); margin: 4px 0 0; }
+  .vars { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--dim); }
+  .chip { border: 1px dashed #4a4466; background: none; border-radius: 6px; padding: 2px 8px; font: 500 12px ui-monospace, Consolas, monospace; color: var(--lilac); }
+  .chip:hover { background: var(--accentSoft); border-style: solid; }
+  details.help { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  details.help summary { cursor: pointer; color: var(--dim); width: max-content; }
+  details.help table { margin-top: 8px; border-collapse: collapse; }
+  details.help td { padding: 3px 14px 3px 0; vertical-align: top; }
+  details.help code { color: var(--lilac); }
+
+  .fields { margin-top: 22px; display: flex; flex-direction: column; gap: 18px; }
+  .field label { display: flex; align-items: baseline; gap: 8px; font: 600 12.5px var(--head); color: #cfcdda; margin-bottom: 6px; }
+  .field label .key { font: 400 11px ui-monospace, Consolas, monospace; color: var(--dim); }
+  .field label .reset { margin-left: auto; visibility: hidden; }
+  .field.changed label .reset { visibility: visible; }
+  textarea { display: block; width: 100%; resize: none; overflow: hidden; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: var(--text); font: 14.5px/1.5 var(--sans); outline: none; transition: border-color .15s, box-shadow .15s; }
+  textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accentSoft); }
+  .field.changed textarea { border-color: rgba(244,184,96,.55); }
+  .warn { margin-top: 6px; font-size: 12px; color: var(--warn); background: var(--warnSoft); border-radius: 7px; padding: 5px 9px; }
+  .warn:empty { display: none; }
+  .was { margin-top: 5px; font-size: 12px; color: var(--dim); }
+  .was:empty { display: none; }
+
+  .group { border: 1px solid var(--line2); border-radius: 14px; padding: 14px; background: rgba(255,255,255,.012); }
+  .group > .ghead { display: flex; align-items: center; gap: 8px; font: 700 14px var(--head); margin-bottom: 12px; }
+  .item { border: 1px solid var(--line2); background: var(--panel); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+  .item + .item, .group .field + .field { margin-top: 10px; }
+  .ihead { display: flex; align-items: center; gap: 6px; font: 600 12px var(--head); color: var(--dim); }
+  .ihead .num { color: var(--muted); margin-right: auto; }
+  .iconbtn { background: none; border: 1px solid transparent; border-radius: 6px; width: 26px; height: 26px; display: grid; place-items: center; color: var(--muted); }
+  .iconbtn:hover:not(:disabled) { border-color: var(--line); color: var(--text); }
+  .iconbtn.del:hover:not(:disabled) { color: var(--bad); }
+  .add { margin-top: 10px; width: 100%; border: 1px dashed var(--line); background: none; border-radius: 10px; padding: 8px; color: var(--muted); font: 600 13px var(--head); }
+  .add:hover { color: #fff; border-color: var(--accent); }
+  .arow { display: flex; gap: 6px; align-items: flex-start; }
+  .arow textarea { flex: 1; }
+  .arow .tools { display: flex; flex-direction: column; }
+
+  .sec.coins { color: var(--text); font-weight: 600; margin-bottom: 6px; border: 1px solid var(--line2); }
+  .gfields { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .coin { border: 1px solid var(--line2); background: var(--panel); border-radius: 12px; padding: 12px 14px; }
+  .coin.off { opacity: .55; }
+  .coin + .coin { margin-top: 10px; }
+  .chead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .chead b { font: 700 14px var(--head); }
+  .chead .code { font: 400 11px ui-monospace, Consolas, monospace; color: var(--dim); margin-right: auto; }
+  .switch { display: flex; align-items: center; gap: 6px; font: 600 12px var(--head); color: var(--muted); cursor: pointer; }
+  .switch input { accent-color: var(--accent); width: 16px; height: 16px; }
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cgrid .wide { grid-column: 1 / -1; }
+  .cgrid.nums { grid-template-columns: repeat(3, 1fr); margin-top: 10px; }
+  .inp label { display: block; font: 600 11.5px var(--head); color: var(--muted); margin-bottom: 4px; }
+  .inp input { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; color: var(--text); font: 14px var(--sans); outline: none; }
+  .inp input.mono { font: 13px ui-monospace, Consolas, monospace; }
+  .inp input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accentSoft); }
+  .inp.changed input { border-color: rgba(244,184,96,.55); }
+  .inp .sub { font-size: 11.5px; color: var(--dim); margin-top: 3px; }
+  .inp .sub.bad { color: var(--bad); }
+  .errbox { white-space: pre-line; margin-top: 14px; color: var(--bad); background: rgba(255,107,122,.08); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  .errbox:empty { display: none; }
+
+  .result-sec { margin: 26px 0 10px; font: 700 13px var(--head); color: var(--lilac); background: none; border: 0; padding: 0; }
+  .result-sec:first-child { margin-top: 0; }
+  .empty { color: var(--dim); margin-top: 30px; }
+  mark { background: rgba(181,145,255,.3); color: inherit; border-radius: 3px; }
+
+  .preview { border-left: 1px solid var(--line2); display: flex; flex-direction: column; min-height: 0; background: #07060b; }
+  .pbar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line2); background: var(--panel); }
+  .pbar .title { font: 600 12.5px var(--head); color: var(--muted); margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { background: none; border: 0; padding: 4px 10px; font: 600 12px var(--head); color: var(--muted); }
+  .seg button.on { background: var(--accentSoft); color: #fff; }
+  .pnote { font-size: 12px; color: var(--warn); padding: 7px 12px; border-bottom: 1px solid var(--line2); background: var(--warnSoft); }
+  .pnote:empty { display: none; }
+  .frame { flex: 1; display: flex; justify-content: center; overflow: auto; padding: 0; min-height: 0; }
+  .frame iframe { border: 0; width: 100%; height: 100%; background: var(--bg); }
+  .frame.mobile { padding: 14px 0; }
+  .frame.mobile iframe { width: 390px; flex-shrink: 0; border-radius: 22px; border: 1px solid var(--line); }
+
+  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 22px; width: min(640px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog h2 { margin: 0 0 8px; font: 700 18px var(--head); }
+  dialog p { color: var(--muted); margin: 0 0 14px; }
+  dialog pre { background: #07060b; border: 1px solid var(--line2); border-radius: 10px; padding: 12px; max-height: 360px; overflow: auto; font: 12px/1.5 ui-monospace, Consolas, monospace; color: #c9c6d6; white-space: pre-wrap; word-break: break-word; margin: 0 0 14px; }
+  .drow { display: flex; justify-content: flex-end; gap: 8px; }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px); opacity: 0; background: #fff; color: #111; font: 600 13px var(--head); padding: 9px 16px; border-radius: 10px; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 10; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+
+  @media (max-width: 1100px) {
+    main, main.nopreview { grid-template-columns: 200px 1fr; }
+    .preview { position: fixed; inset: 53px 0 0 auto; width: min(480px, 100vw); z-index: 5; box-shadow: -20px 0 40px rgba(0,0,0,.5); }
+    main:not(.showpreview) .preview { display: none; }
+  }
+  @media (max-width: 700px) {
+    main, main.nopreview { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .editor { padding: 16px; }
+    .brand small, .kbd, #publish span { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7b39fc"/><path d="M9 12.5h12.5l-3.25-3.25M23 19.5H10.5l3.25 3.25" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    SwapDesk <small>· тексты сайта</small>
+  </div>
+  <div class="status" id="status"><i></i><span>Загрузка…</span></div>
+  <div class="spacer"></div>
+  <button class="btn" id="togglePreview" title="Показать или скрыть превью">Превью</button>
+  <button class="btn" id="save" disabled>Сохранить<span class="kbd">Ctrl+S</span></button>
+  <button class="btn primary" id="publish">Опубликовать<span> на сайт</span></button>
+</header>
+
+<main id="main">
+  <nav>
+    <input class="search" id="search" type="search" placeholder="Поиск по всем текстам…" autocomplete="off" />
+    <div id="sections"></div>
+    <div class="navnote">Все тексты лежат в <code>src/texts.json</code>. Каждое сохранение кладёт копию в <code>admin/backups</code>.</div>
+  </nav>
+  <section class="editor" id="editor"></section>
+  <aside class="preview">
+    <div class="pbar">
+      <span class="title" id="ptitle">Превью</span>
+      <div class="seg" id="device"><button data-d="desktop" class="on">Компьютер</button><button data-d="mobile">Телефон</button></div>
+      <button class="iconbtn" id="reload" title="Обновить превью" aria-label="Обновить превью"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="iconbtn" id="open" href="/" target="_blank" title="Открыть сайт в новой вкладке" aria-label="Открыть сайт в новой вкладке"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9 2.5h4.5V7M13.5 2.5 7 9M6 3.5H3.5v9h9V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="pnote" id="pnote"></div>
+    <div class="frame" id="frame"><iframe id="iframe" title="Превью сайта"></iframe></div>
+  </aside>
+</main>
+
+<dialog id="dlg">
+  <h2 id="dlgTitle"></h2>
+  <p id="dlgText"></p>
+  <pre id="dlgLog" hidden></pre>
+  <div class="drow" id="dlgBtns"></div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const varsIn = (s) => [...new Set([...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]))];
+const get = (obj, path) => path.reduce((o, k) => (o == null ? undefined : o[k]), obj);
+const set = (obj, path, v) => { get(obj, path.slice(0, -1))[path.at(-1)] = v; };
+
+// Где на сайте видно раздел и что подсказать, если сразу не видно.
+const PREVIEW_NOTES = {
+  confirm: "Чтобы увидеть этот блок, заполните форму обмена в превью и нажмите «Рассчитать обмен».",
+  errors: "Ошибки появляются в форме обмена, если ввести что-то неправильно.",
+  page: "Заголовок вкладки виден, если открыть сайт в новой вкладке (кнопка справа).",
+};
+
+let saved = null, draft = null, current = null, query = "", lastFocus = null, saving = false;
+let coinsSaved = null, coinsDraft = null, hints = {};
+const COINS = "__coins";
+
+// ---------- онлайн-режим: админка на сайте (<сайт>/sd-admin/) ----------
+// Сохраняет docs/data.json прямо в репозиторий через GitHub API, GitHub Pages выкладывает его за минуту-две.
+// Локально (npm run admin → /__admin) всё работает как раньше, через файлы в src/.
+const ONLINE = !location.pathname.startsWith("/__admin");
+const GH = { repo: "gogoqwerty2812-cmyk/mix", branch: "main", path: "docs/data.json" };
+const SITE = ONLINE ? new URL("../", location.href).pathname : "/";
+const TOKEN_KEY = "swapdesk-gh-token";
+let ghSha = null, deploying = false, liveTimer;
+
+const ghToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
+const forgetToken = () => { try { localStorage.removeItem(TOKEN_KEY); } catch {} };
+const b64decode = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+function b64encode(s) {
+  const b = new TextEncoder().encode(s); let out = "";
+  for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(out);
+}
+async function gh(method, body) {
+  const url = `https://api.github.com/repos/${GH.repo}/contents/${GH.path}` + (method === "GET" ? `?ref=${GH.branch}&t=${Date.now()}` : "");
+  const r = await fetch(url, {
+    method, cache: "no-store",
+    headers: { authorization: "Bearer " + ghToken(), accept: "application/vnd.github+json", ...(body ? { "content-type": "application/json" } : {}) },
+    body: body && JSON.stringify(body),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 || r.status === 403 || (r.status === 404 && method !== "GET")) {
+    forgetToken();
+    throw new Error("GitHub не принял токен — обновите страницу и вставьте токен с доступом к репозиторию mix (Contents: Read and write)");
+  }
+  if (r.status === 409 || r.status === 422) throw new Error("data.json на GitHub изменился с другого устройства — обновите страницу");
+  if (!r.ok) throw new Error(j.message || "GitHub ответил ошибкой " + r.status);
+  return j;
+}
+function askToken() {
+  return new Promise((done) => {
+    dialog("Вход в админку",
+      "Вставьте токен GitHub: fine-grained, только репозиторий mix, права Contents — Read and write. Он сохранится только в этом браузере.",
+      [["Войти", "primary", () => {
+        const v = $("tokenIn").value.trim(); if (!v) return;
+        try { localStorage.setItem(TOKEN_KEY, v); } catch {}
+        $("dlg").oncancel = null; $("dlg").close(); done();
+      }]]);
+    const i = document.createElement("input");
+    i.id = "tokenIn"; i.type = "password"; i.className = "search"; i.placeholder = "github_pat_…"; i.autocomplete = "off";
+    i.onkeydown = (e) => { if (e.key === "Enter") $("dlgBtns").firstChild.click(); };
+    $("dlgText").after(i); i.focus();
+    $("dlg").oncancel = (e) => e.preventDefault();
+  });
+}
+/** Ждём, пока GitHub Pages выложит сохранённый data.json, и сообщаем, что правки уже на сайте. */
+function watchLive(data) {
+  clearTimeout(liveTimer);
+  const want = JSON.stringify([data.texts, data.coins]);
+  const until = Date.now() + 10 * 60_000;
+  deploying = true; setStatus("dirty", "Сохранено — GitHub выкладывает на сайт…");
+  const tick = async () => {
+    try {
+      const d = await (await fetch(`${SITE}data.json?t=${Date.now()}`, { cache: "no-store" })).json();
+      if (JSON.stringify([d.texts, d.coins]) === want) {
+        deploying = false; updateStatus(); setStatus("", "Изменения уже на сайте");
+        toast("Готово — изменения на сайте"); reloadPreview(); return;
+      }
+    } catch {}
+    if (Date.now() < until) liveTimer = setTimeout(tick, 8000);
+    else { deploying = false; setStatus("err", "Сайт долго не обновляется — загляните во вкладку Actions репозитория на GitHub"); }
+  };
+  liveTimer = setTimeout(tick, 15000);
+}
+
+// ---------- загрузка / сохранение ----------
+async function load() {
+  let c;
+  if (ONLINE) {
+    if (!ghToken()) await askToken();
+    const f = await gh("GET");
+    ghSha = f.sha;
+    const d = JSON.parse(b64decode(f.content));
+    saved = d.texts;
+    c = { ...d.coins, hints: d.hints || {} };
+  } else {
+    const [r, rc] = await Promise.all([fetch("/__admin/api/texts"), fetch("/__admin/api/coins")]);
+    saved = await r.json();
+    c = await rc.json();
+  }
+  draft = clone(saved);
+  hints = c.hints; delete c.hints;
+  coinsSaved = c; coinsDraft = clone(c);
+  current = current && (draft[current] || current === COINS) ? current : Object.keys(draft)[0];
+  renderNav(); renderEditor(); updateStatus(); navigatePreview();
+}
+
+const textsDirty = () => JSON.stringify(saved) !== JSON.stringify(draft);
+const coinsDirty = () => JSON.stringify(coinsSaved) !== JSON.stringify(coinsDraft);
+const dirty = () => textsDirty() || coinsDirty();
+
+async function put(url, data) {
+  const r = await fetch(url, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || "Ошибка сохранения");
+}
+
+async function save() {
+  if (!dirty() || saving) return true;
+  saving = true; $("save").disabled = true;
+  try {
+    if (ONLINE) {
+      // Онлайн: один коммит data.json на GitHub — это и есть публикация.
+      const data = { texts: draft, coins: coinsDraft, hints };
+      const j = await gh("PUT", { message: "Тексты и валюты сайта (онлайн-админка)", content: b64encode(JSON.stringify(data, null, 2) + "\n"), sha: ghSha, branch: GH.branch });
+      ghSha = j.content.sha;
+      saved = clone(draft); coinsSaved = clone(coinsDraft);
+      if (current === COINS) $("coinErr").textContent = "";
+      toast("Сохранено — на сайте через 1–2 минуты");
+      renderNav(); refreshMarks(); updateStatus(); watchLive(data);
+      return true;
+    }
+    if (coinsDirty()) {
+      try { await put("/__admin/api/coins", coinsDraft); }
+      catch (e) {
+        if (current !== COINS) { current = COINS; query = ""; $("search").value = ""; renderNav(); renderEditor(); }
+        $("coinErr").textContent = "Валюты не сохранены:\n" + e.message;
+        throw new Error("Валюты не сохранены — ошибки в разделе «Валюты и комиссия»");
+      }
+      coinsSaved = clone(coinsDraft);
+      if (current === COINS) $("coinErr").textContent = "";
+    }
+    if (textsDirty()) await put("/__admin/api/texts", draft);
+    saved = clone(draft);
+    toast("Сохранено — превью обновлено");
+    renderNav(); refreshMarks(); updateStatus();
+    setTimeout(reloadPreview, 250);
+    return true;
+  } catch (e) {
+    setStatus("err", e.message);
+    return false;
+  } finally { saving = false; updateStatus(); }
+}
+
+function setStatus(cls, text) { const s = $("status"); s.className = "status " + cls; s.querySelector("span").textContent = text; }
+function updateStatus() {
+  const d = dirty();
+  $("save").disabled = !d || saving;
+  if (!d && deploying) return;
+  if ($("status").classList.contains("err") && d) return;
+  setStatus(d ? "dirty" : "", d ? "Есть несохранённые изменения" : "Все изменения сохранены");
+}
+
+// ---------- левое меню ----------
+function renderNav() {
+  $("sections").innerHTML = `<button class="sec coins ${current === COINS && !query ? "on" : ""} ${coinsDirty() ? "changed" : ""}" data-sec="${COINS}">Валюты и комиссия<span class="dot"></span></button>` +
+    Object.entries(draft).map(([k, s]) =>
+    `<button class="sec ${k === current && !query ? "on" : ""} ${JSON.stringify(s) !== JSON.stringify(saved[k]) ? "changed" : ""}" data-sec="${k}">${esc(s._name || k)}<span class="dot"></span></button>`
+  ).join("");
+}
+$("sections").addEventListener("click", (e) => {
+  const b = e.target.closest(".sec"); if (!b) return;
+  current = b.dataset.sec; query = ""; $("search").value = "";
+  renderNav(); renderEditor(); navigatePreview();
+  $("editor").scrollTop = 0;
+});
+
+// ---------- редактор ----------
+const label = (sec, key, sub) => (draft[sec]._labels || {})[sub ? `${key}.${sub}` : key] || sub || key;
+
+function fieldHtml(sec, path, text, title, mark) {
+  const p = esc(JSON.stringify(path));
+  return `<div class="field" data-path="${p}">
+    <label>${title}${mark ? "" : ""}<button class="btn sm reset" data-act="reset" data-path="${p}">Вернуть как было</button></label>
+    <textarea rows="1" data-path="${p}" spellcheck="true">${esc(text)}</textarea>
+    <div class="was"></div><div class="warn"></div>
+  </div>`;
+}
+
+function rowHtml(path, text, i, n) {
+  const p = esc(JSON.stringify(path));
+  return `<div class="field" data-path="${p}"><div class="arow">
+    <textarea rows="1" data-path="${p}">${esc(text)}</textarea>
+    <div class="tools">${moveBtns(path.slice(0, -1), i, n)}</div></div>
+    <div class="warn"></div></div>`;
+}
+
+function moveBtns(listPath, i, n) {
+  const p = esc(JSON.stringify(listPath));
+  return `<button class="iconbtn" title="Выше" data-act="up" data-list="${p}" data-i="${i}" ${i === 0 ? "disabled" : ""}>↑</button>
+    <button class="iconbtn" title="Ниже" data-act="down" data-list="${p}" data-i="${i}" ${i === n - 1 ? "disabled" : ""}>↓</button>
+    <button class="iconbtn del" title="Удалить" data-act="del" data-list="${p}" data-i="${i}">✕</button>`;
+}
+
+function listHtml(sec, key) {
+  const list = draft[sec][key];
+  const path = [sec, key];
+  const isObj = list.length ? typeof list[0] === "object" : typeof get(saved, path)?.[0] === "object";
+  const inner = list.map((item, i) => {
+    if (!isObj) return rowHtml([...path, i], item, i, list.length);
+    return `<div class="item"><div class="ihead"><span class="num">${i + 1}</span>${moveBtns(path, i, list.length)}</div>
+      ${Object.keys(item).map((sub) => fieldHtml(sec, [...path, i, sub], item[sub], esc(label(sec, key, sub)))).join("")}</div>`;
+  }).join("");
+  return `<div class="group"><div class="ghead">${esc(label(sec, key))}</div>${inner}
+    <button class="add" data-act="add" data-list="${esc(JSON.stringify(path))}">+ Добавить${isObj ? "" : " строку"}</button></div>`;
+}
+
+function headerHtml(sec) {
+  const s = draft[sec];
+  const vars = Object.entries(s._vars || {});
+  return `<h1>${esc(s._name || sec)}</h1>${s._hint ? `<p class="hint">${esc(s._hint)}</p>` : ""}
+    ${vars.length ? `<div class="vars">Подставляется автоматически (нажмите, чтобы вставить):
+      ${vars.map(([v, d]) => `<button class="chip" data-var="${v}" title="${esc(d)}">{${v}}</button>`).join("")}</div>` : ""}
+    <details class="help"><summary>Как оформить текст</summary><table>
+      <tr><td><code>**слово**</code></td><td><b>жирный</b></td></tr>
+      <tr><td><code>*слово*</code></td><td><em>курсив</em> (в заголовках — красивое наклонное «и»)</td></tr>
+      <tr><td><code>[текст](#faq)</code></td><td>ссылка: <code>#exchange</code> форма, <code>#how</code>, <code>#faq</code>, <code>#/orders</code> или https://…</td></tr>
+      <tr><td>Enter</td><td>перенос на новую строку</td></tr>
+      ${vars.length ? `<tr><td><code>{${vars[0][0]}}</code></td><td>${esc(vars[0][1])} — подставит сайт</td></tr>` : ""}
+    </table></details>`;
+}
+
+function renderEditor() {
+  const ed = $("editor");
+  if (query) return renderSearch();
+  if (current === COINS) return renderCoins();
+  const s = draft[current];
+  const body = Object.keys(s).filter((k) => !k.startsWith("_")).map((k) =>
+    Array.isArray(s[k]) ? listHtml(current, k) : fieldHtml(current, [current, k], s[k], esc(label(current, k)))
+  ).join("");
+  ed.innerHTML = headerHtml(current) + `<div class="fields">${body}</div>`;
+  afterRender();
+}
+
+// ---------- валюты ----------
+function inp(path, value, title, opts = {}) {
+  const p = esc(JSON.stringify(path));
+  return `<div class="inp ${opts.cls || ""}" data-path="${p}"><label>${title}</label>
+    <input data-cpath="${p}" data-num="${opts.num ? 1 : ""}" class="${opts.mono ? "mono" : ""}" value="${esc(value)}" ${opts.num ? 'inputmode="decimal"' : ""} placeholder="${esc(opts.ph || "")}" spellcheck="false" autocomplete="off" />
+    ${opts.sub != null ? `<div class="sub">${opts.sub}</div>` : ""}</div>`;
+}
+
+function renderCoins() {
+  const s = coinsDraft;
+  const codes = Object.keys(s.coins);
+  const cards = codes.map((code, i) => {
+    const c = s.coins[code];
+    return `<div class="coin ${c.enabled ? "" : "off"}">
+      <div class="chead"><b>${esc(c.label)}</b><span class="code">${code}</span>
+        <label class="switch"><input type="checkbox" data-toggle="${code}" ${c.enabled ? "checked" : ""}/>${c.enabled ? "Включена" : "Выключена"}</label>
+        <button class="iconbtn" title="Выше" data-cmove="${code}" data-dir="-1" ${i === 0 ? "disabled" : ""}>↑</button>
+        <button class="iconbtn" title="Ниже" data-cmove="${code}" data-dir="1" ${i === codes.length - 1 ? "disabled" : ""}>↓</button></div>
+      <div class="cgrid">
+        ${inp(["coins", code, "label"], c.label, "Название на сайте")}
+        ${inp(["coins", code, "chain"], c.chain, "Сеть")}
+        ${inp(["coins", code, "deposit"], c.deposit, "Ваш адрес приёма (сюда клиент платит)", { cls: "wide", mono: true, ph: `пусто — эту валюту можно только получить`, sub: depositSub(code, c.deposit) })}
+      </div>
+      <div class="cgrid nums">
+        ${inp(["coins", code, "min"], c.min, "Минимум", { num: true })}
+        ${inp(["coins", code, "max"], c.max, "Максимум", { num: true })}
+        ${inp(["coins", code, "payoutFee"], c.payoutFee, "Сетевая комиссия выплаты", { num: true })}
+      </div></div>`;
+  }).join("");
+  $("editor").innerHTML = `<h1>Валюты и комиссия</h1>
+    <p class="hint">Адреса приёма, лимиты и комиссии. Суммы — в единицах самой монеты. Выключенная валюта пропадает с сайта, но старые заявки по ней открываются.</p>
+    <div class="errbox" id="coinErr"></div>
+    <div class="fields"><div class="group"><div class="ghead">Для всех валют</div><div class="gfields">
+      ${inp(["feePercent"], s.feePercent, "Комиссия сервиса, %", { num: true })}
+      ${inp(["quoteMinutes"], s.quoteMinutes, "Курс держится, минут", { num: true })}
+    </div></div>
+    <div class="group"><div class="ghead">Валюты (${codes.filter((c) => s.coins[c].enabled).length} из ${codes.length} включены)</div>${cards}</div></div>`;
+  document.querySelectorAll("#editor [data-cpath]").forEach(markCoin);
+}
+
+function depositSub(code, v) {
+  return v.trim() ? `Проверьте адрес дважды: ошибка = деньги клиента уйдут не вам. Формат: ${esc(hints[code] || "")}` : "Клиент сможет только получить эту валюту";
+}
+
+function markCoin(el) {
+  const path = JSON.parse(el.dataset.cpath);
+  el.closest(".inp").classList.toggle("changed", String(get(coinsDraft, path)) !== String(get(coinsSaved, path)));
+}
+
+function onCoinInput(el) {
+  const path = JSON.parse(el.dataset.cpath);
+  let v = el.value;
+  if (el.dataset.num) { const n = Number(v.replace(",", ".").trim()); v = v.trim() !== "" && Number.isFinite(n) ? n : v; }
+  set(coinsDraft, path, v);
+  if (path.at(-1) === "label") el.closest(".coin").querySelector(".chead b").textContent = v;
+  if (path.at(-1) === "deposit") el.closest(".inp").querySelector(".sub").innerHTML = depositSub(path[1], v);
+  markCoin(el); updateStatus();
+  document.querySelector(`.sec[data-sec="${COINS}"]`)?.classList.toggle("changed", coinsDirty());
+}
+
+function renderSearch() {
+  const q = query.toLowerCase();
+  let html = "", hits = 0;
+  for (const [sec, s] of Object.entries(draft)) {
+    const found = [];
+    const walk = (v, path, title) => {
+      if (typeof v === "string") { if (v.toLowerCase().includes(q) || title.toLowerCase().includes(q)) found.push(fieldHtml(sec, path, v, esc(title))); }
+      else if (Array.isArray(v)) v.forEach((x, i) => walk(x, [...path, i], typeof x === "object" ? title : `${title} · ${i + 1}`));
+      else Object.keys(v).forEach((k) => walk(v[k], [...path, k], path.length > 2 ? `${title} ${path.at(-1) + 1} · ${label(sec, path[1], k)}` : label(sec, k)));
+    };
+    Object.keys(s).filter((k) => !k.startsWith("_")).forEach((k) => walk(s[k], [sec, k], label(sec, k)));
+    if (found.length) { hits += found.length; html += `<button class="result-sec" data-sec="${sec}">${esc(s._name || sec)} →</button><div class="fields" style="margin-top:8px">${found.join("")}</div>`; }
+  }
+  $("editor").innerHTML = hits ? `<h1>Найдено: ${hits}</h1><div style="margin-top:18px">${html}</div>` : `<h1>Поиск</h1><p class="empty">Ничего не нашлось по «${esc(query)}».</p>`;
+  afterRender();
+}
+
+function afterRender() {
+  document.querySelectorAll("#editor textarea").forEach((ta) => { grow(ta); mark(ta); });
+}
+
+function grow(ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 2 + "px"; }
+
+function mark(ta) {
+  const path = JSON.parse(ta.dataset.path);
+  const now = get(draft, path), was = get(saved, path);
+  const field = ta.closest(".field");
+  const changed = now !== was;
+  field.classList.toggle("changed", changed && was !== undefined);
+  const wasEl = field.querySelector(".was");
+  if (wasEl) wasEl.textContent = changed && was !== undefined ? `Было: ${was}` : "";
+  // Переменные: исчезнувшая из текста — предупредить; неизвестная — покажется на сайте как есть.
+  const known = Object.keys(draft[path[0]]._vars || {});
+  const lost = was === undefined ? [] : varsIn(was).filter((v) => !varsIn(now).includes(v));
+  const unknown = varsIn(now).filter((v) => !known.includes(v));
+  const msgs = [];
+  if (lost.length) msgs.push(`Пропало ${lost.map((v) => `{${v}}`).join(", ")} — сайт больше не подставит это значение.`);
+  if (unknown.length) msgs.push(`${unknown.map((v) => `{${v}}`).join(", ")} — такой подстановки здесь нет, на сайте будет видно как есть.`);
+  if (!now.trim()) msgs.push("Поле пустое — на сайте здесь ничего не будет.");
+  field.querySelector(".warn").textContent = msgs.join(" ");
+}
+
+function refreshMarks() { document.querySelectorAll("#editor textarea").forEach(mark); }
+
+$("editor").addEventListener("change", (e) => {
+  const code = e.target.dataset.toggle; if (!code) return;
+  coinsDraft.coins[code].enabled = e.target.checked;
+  const y = $("editor").scrollTop; renderCoins(); renderNav(); updateStatus(); $("editor").scrollTop = y;
+});
+$("editor").addEventListener("input", (e) => {
+  if (e.target.dataset.cpath) return onCoinInput(e.target);
+  const ta = e.target; if (ta.tagName !== "TEXTAREA") return;
+  set(draft, JSON.parse(ta.dataset.path), ta.value);
+  grow(ta); mark(ta); updateStatus();
+  const sec = JSON.parse(ta.dataset.path)[0];
+  document.querySelector(`.sec[data-sec="${sec}"]`)?.classList.toggle("changed", JSON.stringify(draft[sec]) !== JSON.stringify(saved[sec]));
+});
+$("editor").addEventListener("focusin", (e) => { if (e.target.tagName === "TEXTAREA") lastFocus = e.target; });
+
+$("editor").addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (chip) {
+    const ta = lastFocus && document.body.contains(lastFocus) ? lastFocus : $("editor").querySelector("textarea");
+    if (!ta) return;
+    ta.focus();
+    const ins = `{${chip.dataset.var}}`;
+    ta.setRangeText(ins, ta.selectionStart, ta.selectionEnd, "end");
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    return;
+  }
+  const mv = e.target.closest("[data-cmove]");
+  if (mv) {
+    const codes = Object.keys(coinsDraft.coins), i = codes.indexOf(mv.dataset.cmove), j = i + Number(mv.dataset.dir);
+    [codes[i], codes[j]] = [codes[j], codes[i]];
+    coinsDraft.coins = Object.fromEntries(codes.map((c) => [c, coinsDraft.coins[c]]));
+    const y = $("editor").scrollTop; renderCoins(); renderNav(); updateStatus(); $("editor").scrollTop = y;
+    return;
+  }
+  const secBtn = e.target.closest(".result-sec");
+  if (secBtn) { current = secBtn.dataset.sec; query = ""; $("search").value = ""; renderNav(); renderEditor(); navigatePreview(); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act;
+  if (act === "reset") {
+    const path = JSON.parse(b.dataset.path);
+    set(draft, path, get(saved, path));
+    const ta = b.closest(".field").querySelector("textarea");
+    ta.value = get(saved, path); grow(ta); mark(ta); updateStatus(); renderNav();
+    return;
+  }
+  const listPath = JSON.parse(b.dataset.list);
+  const list = get(draft, listPath);
+  const i = Number(b.dataset.i);
+  if (act === "add") {
+    const sample = list[0] ?? get(saved, listPath)?.[0];
+    list.push(sample && typeof sample === "object" ? Object.fromEntries(Object.keys(sample).map((k) => [k, ""])) : "");
+  }
+  if (act === "del") {
+    const item = list[i];
+    const preview = typeof item === "object" ? Object.values(item)[0] : item;
+    if (String(preview).trim() && !confirm(`Удалить «${String(preview).slice(0, 60)}»?`)) return;
+    list.splice(i, 1);
+  }
+  if (act === "up" && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+  if (act === "down" && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
+  const y = $("editor").scrollTop;
+  renderEditor(); renderNav(); updateStatus();
+  $("editor").scrollTop = y;
+  if (act === "add") { const tas = [...document.querySelectorAll(`#editor textarea`)].filter((t) => t.dataset.path.startsWith(JSON.stringify(listPath).slice(0, -1) + `,${list.length - 1}`)); tas[0]?.focus(); }
+});
+
+let searchTimer;
+$("search").addEventListener("input", (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { query = e.target.value.trim(); renderNav(); renderEditor(); }, 120);
+});
+
+// ---------- превью ----------
+const DEMO = {
+  "SD-DEMO0-AWAIT": { paid: false },
+  "SD-DEMO0-PAID0": { paid: true },
+};
+function seedDemoOrders() {
+  // Превью работает на том же адресе, что и админка, поэтому демо-заявки кладём прямо в localStorage.
+  let all = {};
+  try { all = JSON.parse(localStorage.getItem("swapdesk-orders") || "{}"); } catch {}
+  const now = Date.now();
+  for (const [id, { paid }] of Object.entries(DEMO)) {
+    all[id] = {
+      id, from: "USDT_TRC20", to: "BTC", amountIn: "250", payout: "0.0023148", rate: 0.0000094,
+      payoutAddress: "bc1qdemoaddressforpreviewonly0000000000000", contact: "Telegram: @client_demo",
+      contactKind: "telegram", contactValue: "client_demo", createdAt: now - 60_000, expiresAt: now + 29 * 60_000,
+      ...(paid ? { txid: "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90", paidAt: now } : {}),
+    };
+  }
+  try { localStorage.setItem("swapdesk-orders", JSON.stringify(all)); } catch {}
+}
+
+function navigatePreview() {
+  const sec = current === COINS ? { _name: "Валюты и комиссия", _preview: "#exchange" } : draft[current];
+  const hash = (sec && sec._preview) || "";
+  if (hash.startsWith("#/order/")) seedDemoOrders();
+  $("ptitle").textContent = "Превью · " + (sec?._name || "");
+  $("pnote").textContent = PREVIEW_NOTES[current] || "";
+  const f = $("iframe");
+  const target = SITE + (hash || "#top");
+  try {
+    if (f.contentWindow && f.contentWindow.location.pathname === SITE && f.src) {
+      if (f.contentWindow.location.hash === (hash || "#top")) return;
+      f.contentWindow.location.hash = hash || "#top";
+      return;
+    }
+  } catch {}
+  f.src = target;
+}
+function reloadPreview() {
+  try { seedDemoOrders(); $("iframe").contentWindow.location.reload(); } catch { $("iframe").src = $("iframe").src; }
+}
+$("reload").addEventListener("click", reloadPreview);
+$("device").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  [...$("device").children].forEach((x) => x.classList.toggle("on", x === b));
+  $("frame").classList.toggle("mobile", b.dataset.d === "mobile");
+});
+$("togglePreview").addEventListener("click", () => {
+  const m = $("main");
+  if (matchMedia("(max-width: 1100px)").matches) m.classList.toggle("showpreview");
+  else m.classList.toggle("nopreview");
+});
+
+// ---------- публикация ----------
+function dialog(title, text, buttons, log) {
+  $("tokenIn")?.remove();
+  $("dlgTitle").textContent = title; $("dlgText").textContent = text;
+  $("dlgLog").hidden = !log; if (log) $("dlgLog").textContent = "";
+  $("dlgBtns").innerHTML = "";
+  for (const [label, cls, fn] of buttons) {
+    const b = document.createElement("button"); b.className = "btn " + cls; b.textContent = label;
+    b.onclick = fn; $("dlgBtns").append(b);
+  }
+  if (!$("dlg").open) $("dlg").showModal();
+}
+$("publish").addEventListener("click", () => {
+  dialog("Опубликовать на сайт?",
+    (dirty() ? "Сначала сохраню изменения. " : "") + "Затем соберу сайт и отправлю его на GitHub (git commit + push). Через пару минут изменения появятся на живом сайте.",
+    [["Отмена", "", () => $("dlg").close()], ["Опубликовать", "primary", doPublish]]);
+});
+async function doPublish() {
+  if (!(await save())) return $("dlg").close();
+  dialog("Публикация…", "Собираю сайт и отправляю на GitHub. Не закрывайте окно.", [], true);
+  const log = $("dlgLog");
+  try {
+    const r = await fetch("/__admin/api/publish", { method: "POST" });
+    const reader = r.body.getReader(); const dec = new TextDecoder();
+    for (;;) { const { done, value } = await reader.read(); if (done) break; log.textContent += dec.decode(value, { stream: true }); log.scrollTop = log.scrollHeight; }
+  } catch (e) { log.textContent += "\n" + e.message; }
+  const ok = /✓/.test(log.textContent.split("\n").filter(Boolean).at(-1) || "");
+  $("dlgTitle").textContent = ok ? "Готово" : "Не получилось";
+  $("dlgText").textContent = ok ? log.textContent.trim().split("\n").at(-1).replace("✓ ", "") : "Подробности ниже. Тексты сохранены — можно попробовать ещё раз.";
+  $("dlgBtns").innerHTML = ""; const b = document.createElement("button"); b.className = "btn primary"; b.textContent = "Закрыть"; b.onclick = () => $("dlg").close(); $("dlgBtns").append(b);
+}
+
+// ---------- прочее ----------
+$("save").addEventListener("click", save);
+addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.code === "KeyS") { e.preventDefault(); save(); } });
+addEventListener("beforeunload", (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
+let toastTimer;
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 1800); }
+
+if (ONLINE) {
+  // На сайте «Сохранить» сразу публикует, отдельная кнопка не нужна.
+  $("publish").style.display = "none";
+  $("open").href = SITE;
+  document.querySelector(".navnote").textContent = "«Сохранить» (Ctrl+S) отправляет правки на GitHub — через 1–2 минуты они на сайте. Прошлые версии — в истории коммитов репозитория.";
+}
+load().catch((e) => setStatus("err", "Не удалось загрузить тексты: " + e.message));
+</script>
+</body>
+</html>
